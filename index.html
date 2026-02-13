@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jasmine Princy ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at center, #111 0%, #000 70%);
+  color: white;
+  overflow-x: hidden;
+  text-align: center;
+  transition: background 1.5s ease;
+}
+
+section {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  position: absolute;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.active {
+  display: flex;
+  opacity: 1;
+  position: relative;
+}
+
+h1 {
+  font-size: 2.7rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1.2rem;
+  max-width: 650px;
+  opacity: 0.9;
+  min-height: 60px;
+}
+
+button {
+  margin: 10px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  background: white;
+  color: black;
+  transition: 0.3s;
+}
+
+button:hover { transform: scale(1.1); }
+
+.yesBtn {
+  background: #ff4e75;
+  color: white;
+  animation: glowPulse 1.5s infinite alternate;
+}
+
+@keyframes glowPulse {
+  from { box-shadow: 0 0 10px #ff4e75; }
+  to { box-shadow: 0 0 25px #ff4e75; }
+}
+
+.glowText {
+  font-size: 2rem;
+  margin-top: 20px;
+  color: #ff4e75;
+  text-shadow: 0 0 25px #ff4e75;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(-100vh); opacity:0; }
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+  gap: 15px;
+  margin-top: 30px;
+  width: 100%;
+  max-width: 700px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.gallery img:hover { transform: scale(1.08); }
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="En Neelothi Neelothi - Neelothi _ Sirai _ Sooraj Santhosh.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOCK -->
+<section id="lock" class="active">
+  <h1>🔒 Only Gundamma Can Enter</h1>
+  <p id="lockText"></p>
+  <input type="password" id="password" placeholder="Enter magic word">
+  <button onclick="unlock()">Unlock My Heart</button>
+</section>
+
+<!-- MAIN -->
+<section id="main">
+  <h1>Jasmine Princy ❤️</h1>
+  <p id="typeText"></p>
+  <button onclick="showGallery()">See Our Memories</button>
+
+  <div class="gallery" id="gallery" style="display:none;">
+    <img src="Snapchat-1926006306.jpg">
+    <img src="IMG_20231115_203436_357.webp">
+    <img src="Snapchat-1940027540.jpg">
+    <img src="Snapchat-2065311852.jpg">
+    <img src="Snapchat-1782132043.jpg">
+    <img src="Snapchat-1768294174.jpg">
+    <img src="IMG-20240111-WA0045.jpg">
+    <img src="IMG-20240111-WA0034.jpg">
+    <img src="IMG-20240111-WA0107.jpg">
+    <img src="20250127_213530.jpg">
+    <img src="20250128_194319.jpg">
+    <img src="20250129_085500.jpg">
+    <img src="20250202_123446.jpg">
+    <img src="20250205_171743.jpg">
+    <img src="20250215_143409.jpg">
+  </div>
+
+  <button onclick="proposal()">See My Question</button>
+</section>
+
+<!-- PROPOSAL -->
+<section id="proposalSection">
+  <h1>Jasmine...</h1>
+  <p id="proposalText"></p>
+
+  <div class="glowText">
+    Will you continue this journey with me? ❤️
+  </div>
+
+  <div style="margin-top:30px;">
+    <button class="yesBtn" onclick="yesAnswer()">YES 💍</button>
+    <button id="noBtn" onclick="noAnswer()">NO 😒</button>
+  </div>
+
+  <p id="reaction" style="margin-top:20px;font-size:1.2rem;"></p>
+</section>
+
+<script>
+
+/* Typewriter Effect */
+function typeWriter(element, text, speed=50){
+  let i = 0;
+  element.innerHTML = "";
+  function typing(){
+    if(i < text.length){
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+typeWriter(document.getElementById("lockText"),
+"Hint: What does he call you? 😌", 40);
+
+/* Unlock */
+function unlock(){
+  let pass = document.getElementById("password").value;
+  if(pass.toLowerCase() === "gundamma"){
+    switchSection("lock","main");
+    document.getElementById("bgMusic").play();
+    startHearts();
+    typeWriter(document.getElementById("typeText"),
+    "I didn’t just fall for you… I kept falling… deeper… every single day.",40);
+  } else {
+    alert("That’s not your secret name 😉");
+  }
+}
+
+/* Switch Sections */
+function switchSection(hide, show){
+  document.getElementById(hide).classList.remove("active");
+  setTimeout(()=>{
+    document.getElementById(show).classList.add("active");
+  },500);
+}
+
+/* Gallery */
+function showGallery(){
+  document.getElementById("gallery").style.display="grid";
+}
+
+/* Proposal */
+function proposal(){
+  switchSection("main","proposalSection");
+  typeWriter(document.getElementById("proposalText"),
+  "From the moment I started falling for you, my world felt softer… brighter… calmer.",40);
+}
+
+/* YES */
+function yesAnswer(){
+  document.getElementById("reaction").innerHTML =
+  "You & Me. Forever. ❤️✨";
+}
+
+/* NO Fun */
+function noAnswer(){
+  const reaction = document.getElementById("reaction");
+  const noBtn = document.getElementById("noBtn");
+
+  reaction.innerHTML =
+  "😡 Only YES is applicable, Gundamma! Try again 😌";
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random()*70 + "vw";
+  noBtn.style.top = Math.random()*70 + "vh";
+}
+
+/* Floating Hearts */
+function startHearts(){
+  setInterval(function(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💕";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20+15) + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+  },400);
+}
+
+</script>
+
+</body>
+</html>
